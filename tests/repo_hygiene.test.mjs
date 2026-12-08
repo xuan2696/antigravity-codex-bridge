@@ -159,3 +159,30 @@ test('the worker loads the sidecar preload in the head before its inline script'
   assert.ok(head?.includes(preload), 'expected the preload script in the head');
   assert.ok(inline && html.indexOf(preload) < inline.index, 'expected preload before the first inline script');
 });
+
+test('markdown docs do not contain CommonMark broken emphasis around CJK punctuation', () => {
+  const isWord = (c) => /[\p{L}\p{N}]/u.test(c);
+  const isPunct = (c) => /[\p{P}\p{S}]/u.test(c);
+  const violations = [];
+  for (const { path, entry } of repositoryFiles()) {
+    if (!entry.isFile() || !path.endsWith('.md')) continue;
+    const name = relative(root, path);
+    const lines = readFileSync(path, 'utf8').split(/\r?\n/);
+    let inFence = false;
+    lines.forEach((line, idx) => {
+      if (/^\s*```/.test(line)) { inFence = !inFence; return; }
+      if (inFence) return;
+      const clean = line.replace(/`[^`]*`/g, 'CODE');
+      for (const m of clean.matchAll(/(\*\*|\*)([^\*\n]+?)\1/g)) {
+        const start = m.index;
+        const end = start + m[0].length;
+        const before = start > 0 ? clean[start - 1] : ' ';
+        const after = end < clean.length ? clean[end] : ' ';
+        if ((isWord(before) && isPunct(m[2][0])) || (isPunct(m[2].at(-1)) && isWord(after))) {
+          violations.push(`${name}:${idx + 1} ${m[0]}`);
+        }
+      }
+    });
+  }
+  assert.deepEqual(violations, []);
+});
