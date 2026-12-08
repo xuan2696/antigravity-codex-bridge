@@ -1,0 +1,18 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "Codex Bridge",
+  "description": "Background Codex CLI task executor with live sidebar panel and automatic Antigravity conversation wake-up on completion.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Codex Bridge",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Codex Bridge"
+      }
+    ]
+  }
+}

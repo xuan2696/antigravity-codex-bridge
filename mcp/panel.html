@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex Bridge</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: var(--color-background-primary, #f8fafc);
+      --panel: var(--color-background-secondary, #ffffff);
+      --panel-hover: var(--color-background-tertiary, #f1f5f9);
+      --border: var(--color-border-primary, #e2e8f0);
+      --text: var(--color-text-primary, #0f172a);
+      --muted: var(--color-text-secondary, #64748b);
+      --accent: var(--color-text-info, #0284c7);
+      --accent-bg: var(--color-background-info, rgba(2, 132, 199, 0.12));
+      --green: var(--color-text-success, #059669);
+      --green-bg: var(--color-background-success, rgba(5, 150, 105, 0.14));
+      --amber: var(--color-text-warning, #d97706);
+      --amber-bg: var(--color-background-warning, rgba(217, 119, 6, 0.14));
+      --red: var(--color-text-danger, #dc2626);
+      --red-bg: var(--color-background-danger, rgba(220, 38, 38, 0.14));
+      --code-bg: #f1f5f9;
+      --code-text: #0f172a;
+      font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: var(--color-background-primary, #0f172a);
+      --panel: var(--color-background-secondary, #1e293b);
+      --panel-hover: var(--color-background-tertiary, #273549);
+      --border: var(--color-border-primary, #334155);
+      --text: var(--color-text-primary, #f1f5f9);
+      --muted: var(--color-text-secondary, #94a3b8);
+      --accent: var(--color-text-info, #38bdf8);
+      --accent-bg: var(--color-background-info, rgba(56, 189, 248, 0.16));
+      --green: var(--color-text-success, #34d399);
+      --green-bg: var(--color-background-success, rgba(52, 211, 153, 0.16));
+      --amber: var(--color-text-warning, #fbbf24);
+      --amber-bg: var(--color-background-warning, rgba(251, 191, 36, 0.16));
+      --red: var(--color-text-danger, #f87171);
+      --red-bg: var(--color-background-danger, rgba(248, 113, 113, 0.16));
+      --code-bg: rgba(15, 23, 42, 0.78);
+      --code-text: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: var(--color-background-primary, #0f172a);
+        --panel: var(--color-background-secondary, #1e293b);
+        --panel-hover: var(--color-background-tertiary, #273549);
+        --border: var(--color-border-primary, #334155);
+        --text: var(--color-text-primary, #f1f5f9);
+        --muted: var(--color-text-secondary, #94a3b8);
+        --accent: var(--color-text-info, #38bdf8);
+        --accent-bg: var(--color-background-info, rgba(56, 189, 248, 0.16));
+        --green: var(--color-text-success, #34d399);
+        --green-bg: var(--color-background-success, rgba(52, 211, 153, 0.16));
+        --amber: var(--color-text-warning, #fbbf24);
+        --amber-bg: var(--color-background-warning, rgba(251, 191, 36, 0.16));
+        --red: var(--color-text-danger, #f87171);
+        --red-bg: var(--color-background-danger, rgba(248, 113, 113, 0.16));
+        --code-bg: rgba(15, 23, 42, 0.78);
+        --code-text: #e2e8f0;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 20px 24px;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot.off { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    h1 {
+      font-size: 17px;
+      margin: 0;
+      font-weight: 700;
+    }
+    .meta-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .pill:hover { background: var(--panel-hover); }
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn:hover:not(:disabled) { background: var(--panel-hover); }
+    .btn:disabled { opacity: 0.6; cursor: default; }
+    .btn.danger { border-color: var(--red); color: var(--red); }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-title {
+      font-weight: 650;
+      font-size: 14px;
+      margin: 0;
+      word-break: break-word;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.running { background: var(--accent-bg); color: var(--accent); }
+    .badge.queued { background: var(--amber-bg); color: var(--amber); }
+    .badge.completed { background: var(--green-bg); color: var(--green); }
+    .badge.failed { background: var(--red-bg); color: var(--red); }
+    .badge.cancelled { background: var(--panel-hover); color: var(--muted); }
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sub > span { min-width: 0; overflow-wrap: anywhere; }
+    .event-box {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--panel-hover);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .wake-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .wake-tag.sent { color: var(--green); }
+    .wake-tag.error { color: var(--red); }
+    .detail-box {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+    .detail-label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    pre {
+      margin: 0 0 10px;
+      padding: 10px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    .updated-at {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="title-wrap">
+          <span id="statusDot" class="dot warn"></span>
+          <h1>Codex Bridge</h1>
+        </div>
+        <div id="workerInfo" class="meta-line">正在连接后台执行器...</div>
+      </div>
+      <div class="header-actions">
+        <span id="updatedAt" class="updated-at"></span>
+        <button class="btn" id="refreshBtn">刷新</button>
+        <button class="btn" id="clearBtn" title="清理已完成/失败/已取消的历史记录">清理历史</button>
+      </div>
+    </header>
+
+    <div class="filters">
+      <div class="pill-group" id="filterBar">
+        <button class="pill active" data-filter="all">全部 <span id="c-all">0</span></button>
+        <button class="pill" data-filter="running">运行中 <span id="c-running">0</span></button>
+        <button class="pill" data-filter="completed">已完成 <span id="c-completed">0</span></button>
+        <button class="pill" data-filter="failed">失败 <span id="c-failed">0</span></button>
+      </div>
+    </div>
+
+    <div id="taskList" class="list">
+      <div class="empty">正在加载 Codex 任务列表...</div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const state = {
+        connected: false,
+        busy: false,
+        filter: 'all',
+        expandedId: null,
+        lastSnapshot: null,
+      };
+
+      // Minimal SEP-1865 MCP Apps JSON-RPC 2.0 client over postMessage
+      let nextId = 1;
+      const pending = new Map();
+
+      function post(msg) {
+        window.parent.postMessage(msg, '*');
+      }
+
+      function request(method, params, timeoutMs = 12000) {
+        return new Promise((resolve, reject) => {
+          const id = nextId++;
+          const timer = setTimeout(() => {
+            pending.delete(id);
+            reject(new Error(`Timeout waiting for ${method}`));
+          }, timeoutMs);
+          pending.set(id, { resolve, reject, timer });
+          post({ jsonrpc: '2.0', id, method, params });
+        });
+      }
+
+      function applyHostContext(ctx) {
+        if (!ctx || typeof ctx !== 'object') return;
+        if (ctx.theme === 'dark' || ctx.theme === 'light') {
+          document.documentElement.dataset.theme = ctx.theme;
+        }
+        const vars = ctx.styles && ctx.styles.variables;
+        if (vars && typeof vars === 'object') {
+          for (const [k, v] of Object.entries(vars)) {
+            if (typeof v === 'string') {
+              document.documentElement.style.setProperty(k, v);
+            }
+          }
+        }
+      }
+
+      window.addEventListener('message', (event) => {
+        if (event.source !== window.parent) return;
+        const msg = event.data;
+        if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0') return;
+
+        // Response to our request
+        if (msg.id !== undefined && !msg.method) {
+          const entry = pending.get(msg.id);
+          if (!entry) return;
+          clearTimeout(entry.timer);
+          pending.delete(msg.id);
+          if (msg.error) entry.reject(new Error(msg.error.message || 'RPC error'));
+          else entry.resolve(msg.result);
+          return;
+        }
+
+        // Request from host (e.g., ping)
+        if (msg.id !== undefined && msg.method) {
+          if (msg.method === 'ping') {
+            post({ jsonrpc: '2.0', id: msg.id, result: {} });
+          } else {
+            post({ jsonrpc: '2.0', id: msg.id, error: { code: -32601, message: 'Method not found' } });
+          }
+          return;
+        }
+
+        // Notifications from host
+        if (msg.method === 'ui/notifications/host-context-changed') {
+          applyHostContext(msg.params);
+        } else if (msg.method === 'ui/notifications/tool-result') {
+          const sc = msg.params && msg.params.structuredContent;
+          if (sc && sc.tasks) {
+            state.lastSnapshot = sc;
+            render(sc);
+          }
+        }
+      });
+
+      function showToast(text) {
+        const el = document.getElementById('toast');
+        el.textContent = text;
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+      }
+
+      function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = String(text);
+        return node;
+      }
+
+      function actionButton(label, action, id, danger = false) {
+        const button = element('button', danger ? 'btn danger' : 'btn', label);
+        button.type = 'button';
+        button.dataset.action = action;
+        button.dataset.id = id;
+        return button;
+      }
+
+      function fmtTime(ts) {
+        if (!ts) return '-';
+        return new Date(ts).toLocaleTimeString('zh-CN', { hour12: false });
+      }
+
+      function wakeLabel(t) {
+        if (t.wake_status === 'sent') return { cls: 'sent', text: '已唤起原会话' };
+        if (t.wake_status === 'error') return { cls: 'error', text: '唤起失败: ' + (t.wake_detail || '') };
+        if (t.wake_status === 'skipped') return { cls: '', text: '已跳过唤起' };
+        return { cls: '', text: '完成后自动唤起原会话' };
+      }
+
+      function render(data) {
+        const w = data.worker || {};
+        const dot = document.getElementById('statusDot');
+        const infoEl = document.getElementById('workerInfo');
+        if (w.alive) {
+          dot.className = w.codex_path ? 'dot' : 'dot warn';
+          infoEl.textContent = w.codex_path
+            ? `后台执行器在线（并发 ${w.active_count ?? 0}/${w.max_concurrency ?? 2}）· codex 就绪`
+            : '执行器在线，但未检测到 Codex CLI';
+        } else {
+          dot.className = 'dot off';
+          infoEl.textContent = '后台执行器未检测到心跳，请在 Plugins 中确认 Codex Bridge Sidecar 已开启';
+        }
+
+        const c = data.counts || {};
+        document.getElementById('c-all').textContent = c.all || 0;
+        document.getElementById('c-running').textContent = (c.running || 0) + (c.queued || 0);
+        document.getElementById('c-completed').textContent = c.completed || 0;
+        document.getElementById('c-failed').textContent = c.failed || 0;
+        document.getElementById('updatedAt').textContent = `更新于 ${fmtTime(Date.now())}`;
+
+        const listEl = document.getElementById('taskList');
+        const tasks = data.tasks || [];
+        if (!tasks.length) {
+          listEl.replaceChildren(element('div', 'empty', '当前筛选下暂无 Codex 任务。'));
+          return;
+        }
+
+        const detail = data.detail || null;
+        const cards = tasks.map((t) => {
+          const wInfo = wakeLabel(t);
+          const isExpanded = state.expandedId === t.id;
+          const dur = t.duration_sec != null
+            ? `${t.duration_sec}s`
+            : (t.status === 'running' && t.started_at
+              ? `${Math.max(0, Math.round((Date.now() - t.started_at) / 1000))}s...`
+              : '-');
+          const showDetail = isExpanded && detail && detail.id === t.id;
+          const card = element('div', 'card');
+          const top = element('div', 'card-top');
+          const status = ['queued', 'running', 'completed', 'failed', 'cancelled'].includes(t.status)
+            ? t.status
+            : 'unknown';
+          top.append(element('div', 'card-title', t.title), element('span', `badge ${status}`, status));
+
+          const meta = element('div', 'sub');
+          const idLabel = element('span', '', 'ID: ');
+          idLabel.append(element('code', '', t.id));
+          meta.append(idLabel, element('span', '', `耗时: ${dur}`), element('span', '', `创建: ${fmtTime(t.created_at)}`));
+          if (t.codex_session_id) {
+            const session = element('span', '', 'Session: ');
+            session.append(element('code', '', String(t.codex_session_id).slice(0, 8)));
+            meta.append(session);
+          }
+          if (t.reasoning_effort) meta.append(element('span', '', `推理强度: ${t.reasoning_effort}`));
+          const workdir = element('div', 'sub');
+          workdir.append(element('span', '', `目录: ${t.cwd}`));
+
+          const actions = element('div', 'actions');
+          const toggle = actionButton(isExpanded ? '收起详情' : '查看输出 / 日志', 'toggle', t.id);
+          toggle.setAttribute('aria-expanded', String(isExpanded));
+          actions.append(toggle);
+          if (status === 'running' || status === 'queued') {
+            actions.append(actionButton('取消任务', 'cancel', t.id, true));
+          }
+          actions.append(element('span', `wake-tag ${wInfo.cls}`, wInfo.text));
+          card.append(top, meta, workdir, element('div', 'event-box', t.last_event), actions);
+          if (isExpanded) {
+            const box = element('div', 'detail-box');
+            box.append(
+              element('div', 'detail-label', 'Codex 最终输出'),
+              element('pre', '', showDetail ? (detail.output || '(暂无输出)') : '加载中...'),
+              element('div', 'detail-label', '运行日志（最近 80 行）'),
+              element('pre', '', showDetail ? (detail.log_tail || '(暂无日志)') : '加载中...'),
+            );
+            card.append(box);
+          }
+          return card;
+        });
+        listEl.replaceChildren(...cards);
+      }
+
+      async function callTool(name, args = {}) {
+        const res = await request('tools/call', { name, arguments: args });
+        if (res && res.isError) {
+          const msg = (res.content && res.content[0] && res.content[0].text) || '工具调用失败';
+          throw new Error(msg);
+        }
+        return res && res.structuredContent;
+      }
+
+      async function refresh() {
+        if (!state.connected || state.busy) return;
+        state.busy = true;
+        try {
+          const args = {};
+          if (state.filter !== 'all') args.status = state.filter;
+          if (state.expandedId) args.task_id = state.expandedId;
+          const sc = await callTool('app_codex_snapshot', args);
+          if (sc) {
+            state.lastSnapshot = sc;
+            render(sc);
+          }
+        } catch (err) {
+          if (!state.lastSnapshot) {
+            document.getElementById('workerInfo').textContent = '拉取状态失败: ' + err.message;
+          }
+        } finally {
+          state.busy = false;
+        }
+      }
+
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p === btn));
+        refresh();
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', () => refresh());
+
+      document.getElementById('clearBtn').addEventListener('click', async () => {
+        if (!state.connected) return;
+        try {
+          const sc = await callTool('app_codex_clear_history', {});
+          state.expandedId = null;
+          showToast(`已清理 ${sc && typeof sc.removed === 'number' ? sc.removed : 0} 条历史记录`);
+          refresh();
+        } catch (err) {
+          showToast('清理失败: ' + err.message);
+        }
+      });
+
+      document.getElementById('taskList').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn || !state.connected) return;
+        const { action, id } = btn.dataset;
+        if (action === 'toggle') {
+          state.expandedId = state.expandedId === id ? null : id;
+          refresh();
+        } else if (action === 'cancel') {
+          try {
+            const result = await callTool('app_codex_cancel', { task_id: id });
+            showToast(result?.cancel_requested ? '已发送取消请求' : '任务已结束');
+            refresh();
+          } catch (err) {
+            showToast('取消失败: ' + err.message);
+          }
+        }
+      });
+
+      async function boot() {
+        try {
+          const init = await request('ui/initialize', {
+            appInfo: { name: 'Codex Bridge', version: '1.1.0' },
+            appCapabilities: {},
+            protocolVersion: '2026-01-26',
+          }, 10000);
+          applyHostContext(init && init.hostContext);
+          post({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} });
+          state.connected = true;
+          await refresh();
+          setInterval(refresh, 2500);
+        } catch (err) {
+          document.getElementById('statusDot').className = 'dot off';
+          document.getElementById('workerInfo').textContent = '未能连接到 Antigravity 宿主: ' + err.message;
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

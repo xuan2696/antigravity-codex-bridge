@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Codex Bridge for Antigravity">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0A1322"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="84%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#162238" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.92"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94A3B8" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#bg)" stroke="#1E293B" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#dots)"/>
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#glowLeft)"/>
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#glowRight)"/>
+  <!-- Subtle top highlight line -->
+  <rect x="36" y="2" width="1128" height="2" rx="1" fill="url(#accent)" opacity="0.55"/>
+
+  <!-- Left: Logo Tile -->
+  <g transform="translate(56, 70)">
+    <rect x="0" y="0" width="108" height="108" rx="24" fill="url(#iconBg)" stroke="url(#accent)" stroke-width="3"/>
+    <!-- Gemini spark -->
+    <path d="M31 33 C32.3 41.5 36.2 45.4 44.8 46.7 C36.2 48 32.3 51.9 31 60.4 C29.7 51.9 25.8 48 17.2 46.7 C25.8 45.4 29.7 41.5 31 33 Z" fill="#38BDF8"/>
+    <!-- Bridge arc -->
+    <path d="M41 56 Q54 36 67 56" fill="none" stroke="#818CF8" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="54" cy="46" r="3.2" fill="#E2E8F0"/>
+    <!-- Codex chevron -->
+    <path d="M64 41 L76 52 L64 63" fill="none" stroke="#34D399" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="78" y1="65" x2="89" y2="65" stroke="#34D399" stroke-width="4.8" stroke-linecap="round"/>
+    <!-- Bottom bar -->
+    <rect x="26" y="79" width="56" height="4.5" rx="2.25" fill="url(#accent)" opacity="0.88"/>
+  </g>
+
+  <!-- Left: Title & Version Badge -->
+  <g transform="translate(192, 84)">
+    <text x="0" y="34" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">codex-bridge</text>
+
+    <!-- Version badge -->
+    <g transform="translate(292, 7)">
+      <rect x="0" y="0" width="76" height="28" rx="14" fill="#0EA5E9" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="38" y="19" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">v1.1.0</text>
+    </g>
+
+    <text x="2" y="72" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Antigravity &#215; Codex CLI &#183; Async Collaboration Plugin</text>
+  </g>
+
+  <!-- Left: Feature Pills -->
+  <g transform="translate(56, 224)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="152" height="34" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+      <circle cx="16" cy="17" r="3.5" fill="#38BDF8"/>
+      <text x="28" y="21.5" fill="#E2E8F0">Zero npm Deps</text>
+    </g>
+    <g transform="translate(164, 0)">
+      <rect x="0" y="0" width="166" height="34" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+      <circle cx="16" cy="17" r="3.5" fill="#818CF8"/>
+      <text x="28" y="21.5" fill="#E2E8F0">Zero-Poll Wake-Up</text>
+    </g>
+    <g transform="translate(342, 0)">
+      <rect x="0" y="0" width="144" height="34" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+      <circle cx="16" cy="17" r="3.5" fill="#34D399"/>
+      <text x="28" y="21.5" fill="#E2E8F0">Live UI Panel</text>
+    </g>
+    <g transform="translate(498, 0)">
+      <rect x="0" y="0" width="176" height="34" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+      <circle cx="16" cy="17" r="3.5" fill="#FBBF24"/>
+      <text x="28" y="21.5" fill="#E2E8F0">Win / macOS / Linux</text>
+    </g>
+  </g>
+
+  <!-- Right: Minimal Architecture Diagram -->
+  <g transform="translate(778, 46)">
+    <!-- Container -->
+    <rect x="0" y="0" width="366" height="228" rx="18" fill="#0B1324" fill-opacity="0.75" stroke="#1E293B" stroke-width="1.5"/>
+
+    <!-- Top Node: Antigravity -->
+    <g transform="translate(22, 22)">
+      <rect x="0" y="0" width="322" height="68" rx="12" fill="url(#cardBg)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/>
+      <circle cx="22" cy="24" r="5" fill="#38BDF8"/>
+      <text x="36" y="29" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Antigravity (AGY)</text>
+      <text x="22" y="51" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Plan &#183; Design &#183; Dispatch &#183; Verify</text>
+    </g>
+
+    <!-- Connector -->
+    <g transform="translate(183, 92)">
+      <line x1="-26" y1="0" x2="-26" y2="42" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>
+      <polygon points="-26,44 -31,36 -21,36" fill="#38BDF8"/>
+      <line x1="26" y1="44" x2="26" y2="2" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3"/>
+      <polygon points="26,0 21,8 31,8" fill="#34D399"/>
+      <rect x="-112" y="9" width="224" height="26" rx="13" fill="#1E293B" stroke="#818CF8" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="0" y="26" text-anchor="middle" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">MCP Queue &#8644; Sidecar Wake</text>
+    </g>
+
+    <!-- Bottom Node: Codex CLI -->
+    <g transform="translate(22, 138)">
+      <rect x="0" y="0" width="322" height="68" rx="12" fill="url(#cardBg)" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2"/>
+      <circle cx="22" cy="24" r="5" fill="#34D399"/>
+      <text x="36" y="29" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Codex CLI (Local)</text>
+      <text x="22" y="51" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Code &#183; Test &#183; Debug &#183; Audit</text>
+    </g>
+  </g>
+</svg>
