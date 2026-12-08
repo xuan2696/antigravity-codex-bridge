@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -12,7 +12,7 @@ const server = fileURLToPath(new URL('../mcp/server.mjs', import.meta.url));
 const session = '90eb821f-d376-415e-a0ab-95de85ff2b69';
 
 function fixture(t) {
-  const root = mkdtempSync(join(tmpdir(), 'codex-bridge-mcp-'));
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'codex-bridge-mcp-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const cwd = join(root, 'workspace');
   const dataDir = join(root, 'queue');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
-  existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, rmdirSync, symlinkSync, unlinkSync, writeFileSync,
+  existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, rmdirSync, symlinkSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
@@ -16,7 +16,7 @@ const uuid = '7e517408-3d51-465e-a63d-5452bfe2b20e';
 const storeUrl = new URL('../lib/store.mjs', import.meta.url).href;
 
 function fixture(t) {
-  const root = mkdtempSync(join(tmpdir(), 'codex-bridge-store-'));
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'codex-bridge-store-'));
   t.after(() => rmSync(root, { force: true, recursive: true }));
   const store = createStore(root);
   return { root, store };

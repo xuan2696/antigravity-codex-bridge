@@ -1,6 +1,0 @@
-{
-  "name": "codex_worker",
-  "version": "1.0.0",
-  "type": "module",
-  "description": "Antigravity Codex Bridge background worker and sidebar panel"
-}

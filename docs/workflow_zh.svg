@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="Codex Bridge 双模型异步协同流程">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366F1"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Outer clean canvas -->
+  <rect x="2" y="2" width="1116" height="336" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Section Title -->
+  <text x="36" y="38" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="16" font-weight="700">双模型异步协同闭环</text>
+  <text x="196" y="38" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="13">Antigravity 派活后即休眠不烧 Token，后台跑完自动唤醒原会话</text>
+
+  <!-- Step 1: User + Antigravity Plan -->
+  <g transform="translate(36, 64)">
+    <rect x="0" y="0" width="224" height="176" rx="14" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.6"/>
+    <rect x="0" y="0" width="224" height="36" rx="14" fill="#EFF6FF"/>
+    <rect x="0" y="22" width="224" height="14" fill="#EFF6FF"/>
+    <text x="16" y="23" fill="#0369A1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="700">STEP 1 · 方案与契约</text>
+
+    <text x="16" y="64" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700">你 ⇄ Antigravity</text>
+    <text x="16" y="90" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 听懂需求、调研仓库现状</text>
+    <text x="16" y="112" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 独立定方案与接口契约</text>
+    <text x="16" y="134" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 写清自包含任务单与验收命令</text>
+
+    <rect x="16" y="148" width="192" height="20" rx="6" fill="#F0F9FF"/>
+    <text x="112" y="162" text-anchor="middle" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">rules/AGENTS.md 生效</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="260" y1="152" x2="310" y2="152" stroke="#0284C7" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="285" y="142" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">dispatch</text>
+
+  <!-- Step 2: Queue + Sidecar Worker -->
+  <g transform="translate(314, 64)">
+    <rect x="0" y="0" width="224" height="176" rx="14" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.6"/>
+    <rect x="0" y="0" width="224" height="36" rx="14" fill="#EEF2FF"/>
+    <rect x="0" y="22" width="224" height="14" fill="#EEF2FF"/>
+    <text x="16" y="23" fill="#4338CA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="700">STEP 2 · 异步队列调度</text>
+
+    <text x="16" y="64" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700">MCP + Sidecar</text>
+    <text x="16" y="90" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 入队即返回，主控零轮询休眠</text>
+    <text x="16" y="112" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 独占锁防重复 + 独立取消标记</text>
+    <text x="16" y="134" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 实时推流至侧栏监控面板</text>
+
+    <rect x="16" y="148" width="192" height="20" rx="6" fill="#EEF2FF"/>
+    <text x="112" y="162" text-anchor="middle" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">Codex Bridge 实时面板</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="538" y1="152" x2="588" y2="152" stroke="#6366F1" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <text x="563" y="142" text-anchor="middle" fill="#4338CA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">exec</text>
+
+  <!-- Step 3: Local Codex CLI -->
+  <g transform="translate(592, 64)">
+    <rect x="0" y="0" width="224" height="176" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.6"/>
+    <rect x="0" y="0" width="224" height="36" rx="14" fill="#ECFDF5"/>
+    <rect x="0" y="22" width="224" height="14" fill="#ECFDF5"/>
+    <text x="16" y="23" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="700">STEP 3 · 编码与跑测</text>
+
+    <text x="16" y="64" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700">本地 Codex CLI</text>
+    <text x="16" y="90" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 先核对代码事实，禁止盲从</text>
+    <text x="16" y="112" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 多文件实现、重构、排错跑测</text>
+    <text x="16" y="134" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 默认 workspace-write 沙箱</text>
+
+    <rect x="16" y="148" width="192" height="20" rx="6" fill="#ECFDF5"/>
+    <text x="112" y="162" text-anchor="middle" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">codex/AGENTS.md 生效</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="816" y1="152" x2="866" y2="152" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="841" y="142" text-anchor="middle" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">wake</text>
+
+  <!-- Step 4: Wake-up & Verify -->
+  <g transform="translate(870, 64)">
+    <rect x="0" y="0" width="214" height="176" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.6"/>
+    <rect x="0" y="0" width="214" height="36" rx="14" fill="#FFFBEB"/>
+    <rect x="0" y="22" width="214" height="14" fill="#FFFBEB"/>
+    <text x="16" y="23" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="700">STEP 4 · 唤醒与验收</text>
+
+    <text x="16" y="64" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700">自动唤醒主控</text>
+    <text x="16" y="90" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 自动发回精简结构化回执</text>
+    <text x="16" y="112" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• Antigravity 审 diff 并亲测</text>
+    <text x="16" y="134" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12.5">• 用清晰人话向你汇报交付</text>
+
+    <rect x="16" y="148" width="182" height="20" rx="6" fill="#FEF3C7"/>
+    <text x="107" y="162" text-anchor="middle" fill="#B45309" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">agentapi send-message</text>
+  </g>
+
+  <!-- Bottom return loop: Resume / Feedback -->
+  <path d="M 977 240 L 977 278 Q 977 288 967 288 L 158 288 Q 148 288 148 278 L 148 244" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowSlate)"/>
+  <rect x="376" y="274" width="368" height="26" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="560" y="291" text-anchor="middle" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="12">需要追问、返工或只读审查时，通过 <tspan font-family="ui-monospace, monospace" fill="#0F172A" font-weight="600">resume_session_id</tspan> 原会话续接</text>
+</svg>

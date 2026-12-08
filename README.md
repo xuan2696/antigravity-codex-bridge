@@ -11,7 +11,7 @@ Zero npm Dependencies · Zero-Polling Auto Wake-Up · Live Monitor Panel · Dual
 <p>
   <img src="https://img.shields.io/badge/version-v1.1.0-38BDF8?style=flat-square" alt="Version v1.1.0" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-34D399?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 20" />
-  <img src="https://img.shields.io/badge/tests-43%20passing-10B981?style=flat-square" alt="Tests 43 passing" />
+  <a href="https://github.com/xuan2696/antigravity-codex-bridge/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/xuan2696/antigravity-codex-bridge/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-818CF8?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square" alt="Windows | macOS | Linux" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -22,9 +22,9 @@ Zero npm Dependencies · Zero-Polling Auto Wake-Up · Live Monitor Panel · Dual
   <a href="#-one-prompt-agent-install-recommended">One-Prompt Install</a> ·
   <a href="#-why-codex-bridge">Why Codex Bridge</a> ·
   <a href="#-how-it-works">Workflow</a> ·
+  <a href="#-dual-model-rules--task-routing">Dual-Model Rules</a> ·
   <a href="#-tools">Tools</a> ·
   <a href="#-optional-proxy--split-routing-helpers">Proxy Helpers</a> ·
-  <a href="#-configuration-and-troubleshooting">Troubleshooting</a> ·
   <a href="#-contributors">Contributors</a>
 </p>
 
@@ -123,19 +123,38 @@ agy plugin install ./antigravity-codex-bridge
 
 ## 🔄 How It Works
 
-```mermaid
-flowchart LR
-    User["User"] --> Plan["Antigravity: plan & agree on acceptance criteria"]
-    Plan -->|"codex_dispatch"| Queue["Local task queue"]
-    Queue --> Worker["Antigravity sidecar"]
-    Worker --> CLI["Codex CLI: implement & test"]
-    CLI --> Worker
-    Worker -->|"Progress & logs"| Panel["Codex Bridge panel"]
-    Worker -->|"agentapi send-message"| Verify["Antigravity: check diff & run key tests"]
-    Verify --> User
-```
+<p align="center">
+  <img src="docs/workflow_en.svg" alt="Codex Bridge Async Dual-Model Workflow" width="100%" />
+</p>
 
 Antigravity owns design choices, delegation, and final acceptance. Codex handles the implementation and reports factual verification results. Use `sandbox: "read-only"` when delegating a code review or audit. Once a job is queued, Antigravity can end its turn; the sidecar sends the result when it finishes.
+
+---
+
+## 📜 Dual-Model Rules & Task Routing
+
+The core idea behind Codex Bridge is pairing two complementary models via **two dedicated Markdown rule files** tailored to each model's strengths and blind spots:
+
+- **[`rules/AGENTS.md`](rules/AGENTS.md) — Antigravity Coordinator Rule** *(loads automatically while the plugin is enabled, without touching your global `GEMINI.md`)*:
+  - Establishes Antigravity as **Lead Architect & Verifier** with a strict **Ask-First Guardrail** (must ask before deleting data, changing production config, spending money, sending public messages/pushes, changing keys/permissions, or editing global configs).
+  - Enforces **fact-checking before conclusions**, full-repo consistency checks, user-path verification, and **turning repeated mistakes into automated checks/tests** instead of bloated text rules.
+  - Defines proactive async routing so approved coding tasks are dispatched to Codex cleanly without polling.
+- **[`codex/AGENTS.md`](codex/AGENTS.md) — Codex Coding Engine Rule** *(optional; safely merged into `~/.codex/AGENTS.md` with backup via `-WithCodexRules` / `--with-codex-rules`)*:
+  - Counteracts over-literal execution: **must verify task assumptions against real code before editing** and stop to flag contradictions rather than blindly implementing flawed specs.
+  - Enforces focused edits (no drive-by refactors), real command verification, **two-tier read-only code review** (only reproducible Blockers halt a release; max 2 rounds), and **concise structured reports** instead of walls of text.
+
+### What Goes to Antigravity vs. Codex?
+
+| Task Type | Owner | Why |
+| --- | --- | --- |
+| Requirement clarification, architecture design, API contracts, experiment plans | **Antigravity** | Strongest human communication, synthesis, and high-level planning. |
+| Frontend UI, visual polish, copywriting, live browser verification | **Antigravity** | Superior UI aesthetics, natural copy, and direct built-in browser inspection. |
+| Quick single-file tweaks (≤ ~50 lines), config edits, docs, dependency installs | **Antigravity** | Faster to do directly than writing a dispatch brief and reviewing a round trip. |
+| Formal feature coding & multi-file changes (≥ 2 files or ~50+ lines) | **Codex** | High engineering rigor; runs asynchronously in the background without burning Antigravity turns. |
+| Backend modules, core algorithms, data pipelines, research scripts / batch runs | **Codex** | Excels at careful logic, edge cases, and long-running iterative execution. |
+| Automated test suites, multi-file refactoring, performance tuning, complex test-driven debugging | **Codex** | Thoroughly iterates edit → run tests → fix until green. |
+| Pre-merge code review on high-risk changes *(on demand, `sandbox: "read-only"`)* | **Codex** | Catches subtle security/concurrency bugs; tiered Blocker vs. Suggestion (max 2 rounds). |
+| Final `git diff` review, smoke tests, and human-friendly summary | **Antigravity** | Independently verifies deliverables and reports only what changed and what passed. |
 
 ---
 

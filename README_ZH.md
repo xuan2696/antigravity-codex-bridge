@@ -11,7 +11,7 @@
 <p>
   <img src="https://img.shields.io/badge/version-v1.1.0-38BDF8?style=flat-square" alt="版本 v1.1.0" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-34D399?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 20" />
-  <img src="https://img.shields.io/badge/tests-43%20passing-10B981?style=flat-square" alt="43 项测试通过" />
+  <a href="https://github.com/xuan2696/antigravity-codex-bridge/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/xuan2696/antigravity-codex-bridge/ci.yml?branch=main&style=flat-square&label=CI" alt="CI 状态" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-818CF8?style=flat-square" alt="零依赖" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square" alt="支持三平台" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT 许可证" />
@@ -22,9 +22,9 @@
   <a href="#-一键让-antigravity-自动安装推荐">一键 AI 安装</a> ·
   <a href="#-为什么用-codex-bridge">核心亮点</a> ·
   <a href="#-协同流程">协同流程</a> ·
+  <a href="#-双模型规则与任务分工">双模型规则与分工</a> ·
   <a href="#-工具与参数">工具与参数</a> ·
   <a href="#-可选免-tun-与-clash-分流工具">代理分流</a> ·
-  <a href="#-配置与排查">配置与排查</a> ·
   <a href="#-核心贡献者">核心贡献者</a>
 </p>
 
@@ -123,19 +123,39 @@ agy plugin install ./antigravity-codex-bridge
 
 ## 🔄 协同流程
 
-```mermaid
-flowchart LR
-    User["用户"] --> Plan["Antigravity：出方案、定验收标准"]
-    Plan -->|"codex_dispatch"| Queue["本地任务队列"]
-    Queue --> Worker["Antigravity 后台 Sidecar"]
-    Worker --> CLI["Codex CLI：编码与测试"]
-    CLI --> Worker
-    Worker -->|"进度与日志"| Panel["Codex Bridge 面板"]
-    Worker -->|"agentapi send-message"| Verify["Antigravity：检查差异并运行关键测试"]
-    Verify --> User
-```
+<p align="center">
+  <img src="docs/workflow_zh.svg" alt="Codex Bridge 双模型异步协同流程" width="100%" />
+</p>
 
 Antigravity 主导方案取舍、任务派发与最终验收；Codex 专职实施、跑测并据实回执，需要代码审查时显式使用 `sandbox: "read-only"`。任务入队后 Antigravity 直接结束本轮，等待 Sidecar 完成时发回结果。
+
+---
+
+## 📜 双模型规则与任务分工
+
+Codex Bridge 不只是一个调用工具，更内置了一套**针对两个模型各自“性格”量身定制的 Markdown 规则文件**，做到扬长避短：
+
+- **[`rules/AGENTS.md`](rules/AGENTS.md) — Antigravity 主控规则** *（随插件启用自动生效，不覆盖用户原有全局 `GEMINI.md`）*：
+  - 确立 Antigravity 为**主控、方案架构师与验收官**，划清**「先问清单」红线**（删数据、改生产配置、花钱、对外发消息/公开推送、动密钥权限、改全局配置必须先获批准，常规开发一路推到底）。
+  - 写入**防粗心铁律**：禁止凭记忆下结论、动手前全仓检索同类一次改全、交付前按用户路径亲测、踩过的坑优先固化为类型检查或守卫测试而非堆砌文字规则。
+  - 明确主动派活边界与异步纪律：命中正式编码任务直接通过 `codex_dispatch` 派发，不轮询空等，交回后亲自查 diff 与跑测验收。
+- **[`codex/AGENTS.md`](codex/AGENTS.md) — Codex 专职编码规则** *（可选安装；运行 `-WithCodexRules` / `--with-codex-rules` 时自动备份并幂等合并到 `~/.codex/AGENTS.md`）*：
+  - 专治 GPT“太听话”：写入**前提核查铁律**——动手前必须对照真实代码库核实任务前提，发现事实冲突或架构隐患必须先停下指出，绝不盲目照错执行。
+  - 专治“夹带私货”与“汇报像天书”：严格按契约实施、实事求是汇报每条验证命令结果，采用固定 4 段精简中文回执。
+  - 规范按需只读审查：强制区分为**阻断级（必须给具体触发路径）**与**建议级**，最多审 2 轮，避免无限吹毛求疵。
+
+### 什么任务交给 Antigravity，什么任务交给 Codex？
+
+| 任务类型 | 负责方 | 原因与边界 |
+| --- | --- | --- |
+| 需求澄清、代码现状调研、架构选型、接口契约与实验设计 | **Antigravity** | 沟通最自然、大局观和方案整合能力强，由它直接和人对齐拍板。 |
+| 前端页面、视觉动效、UI 交互文案、内置浏览器亲测联调 | **Antigravity** | 审美与人话文案明显更稳，且可直接调用内置浏览器边看边调。 |
+| 单文件小改动（约 50 行以内）、配置微调、文档撰写、装依赖 | **Antigravity** | 顺手就能改完，避免派活写任务单的沟通成本大于任务本身。 |
+| 方案敲定后的正式功能实现与多文件改动（≥ 2 文件或 ~50+ 行） | **Codex** | 工程执行最严谨，后台异步执行不阻塞主控，不烧 Antigravity 轮次。 |
+| 后端模块、核心算法、数据处理、科研实验脚本与跑批 | **Codex** | 擅长严密逻辑、边界条件处理与长时间迭代运行。 |
+| 自动化测试编写、多文件重构、性能优化、复杂测试驱动排错 | **Codex** | 反复“改代码 → 跑测试 → 定位修复”直到全绿的能力最稳。 |
+| 高风险大改合并前的只读代码审查 *（按需，`sandbox: "read-only"`）* | **Codex** | 抓安全漏洞与并发隐患极准；分层拦截、最多 2 轮。 |
+| 核查 `git diff`、跑关键测试、最终交付验收与人话汇报 | **Antigravity** | 主控把最后一道关，把执行结果翻译成简洁的人话向你汇报。 |
 
 ---
 
