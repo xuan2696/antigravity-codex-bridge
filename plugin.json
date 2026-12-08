@@ -1,0 +1,12 @@
+{
+  "name": "codex-bridge",
+  "displayName": "Codex Bridge",
+  "version": "1.1.0",
+  "description": "Antigravity plans and verifies work while the local Codex CLI implements and tests it asynchronously. A managed sidecar runs the queue, shows progress, and reports results to the originating conversation.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "把当前项目的重构需求拆解好，交给 Codex 在后台执行，完成后汇报给我",
+    "查看最近交给 Codex 的后台任务状态和执行结果",
+    "让 Codex 对当前工作区做一次只读代码审查并总结问题"
+  ]
+}

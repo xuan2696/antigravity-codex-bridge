@@ -1,0 +1,12 @@
+node_modules/
+.test-tmp/
+/codex-bridge-data/
+/coverage/
+.env
+.env.*
+!.env.example
+*.bak
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
